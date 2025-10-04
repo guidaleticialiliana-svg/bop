@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adhesión Exitosa</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="./favicon.ico" type="image/x-icon">
+  <style>
+    .success-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      gap: 1.5rem;
+    }
+    .success-icon {
+      font-size: 80px;
+      color: #28a745; /* Verde éxito */
+    }
+    .success-title {
+      font-size: 22px;
+      font-weight: 600;
+      color: #279d2e;
+    }
+    .success-text {
+      font-size: 16px;
+      color: #333;
+    }
+    .footer {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 1rem;
+    }
+    .footer img {
+      height: 40px;
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header con logo -->
+    <div class="header">
+      <span class="logo">
+        <img src="./logo_mobile_bip.svg" alt="Logo Mobile Bip">
+      </span>
+    </div>
+
+    <!-- Contenido de éxito -->
+    <div class="content">
+      <div class="success-container">
+        <div class="success-icon">✔️</div>
+        <div class="success-title">Ya te adheriste a los descuentos Cuenta DNI</div>
+        <div class="success-text">Ya podés utilizarlos en todos los comercios adheridos.</div>
+      </div>
+    </div>
+
+    <!-- Footer con logo adicional -->
+    <div class="footer">
+      <img src="./logo_2021_S.svg" alt="Logo 2021">
+    </div>
+  </div>
+
+  <script>
+    // Redirigir después de 20 segundos
+    setTimeout(() => {
+      window.location.href = "index.html"; // vuelve al inicio
+    }, 20000);
+  </script>
+</body>
+</html>
